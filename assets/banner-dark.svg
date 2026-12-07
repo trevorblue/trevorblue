@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300" role="img" aria-label="Trevor Anjeyo, Data Scientist and ML Engineer. A forecast line is drawn inside a widening uncertainty band; past the point where the band is too wide, the model abstains instead of guessing.">
+  <defs>
+    <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2DD4BF" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#2DD4BF" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#2DD4BF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="bandfill" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2DD4BF" stop-opacity="0.04"/>
+      <stop offset="0.65" stop-color="#2DD4BF" stop-opacity="0.13"/>
+      <stop offset="1" stop-color="#FBBF24" stop-opacity="0.16"/>
+    </linearGradient>
+    <clipPath id="nameclip"><rect x="40" y="30" width="0" height="46">
+      <animate attributeName="width" values="0;470" dur="0.9s" begin="0.15s" fill="freeze"/>
+    </rect></clipPath>
+    <clipPath id="subclip"><rect x="40" y="66" width="0" height="26">
+      <animate attributeName="width" values="0;420" dur="0.8s" begin="0.75s" fill="freeze"/>
+    </rect></clipPath>
+    <clipPath id="plot"><rect x="34" y="80" width="832" height="190"/></clipPath>
+    <clipPath id="wipe"><rect x="34" y="78" width="0" height="194">
+      <animate attributeName="width" values="0;836" dur="2.4s" begin="0.5s" fill="freeze"
+               calcMode="spline" keyTimes="0;1" keySplines="0.25 0.1 0.25 1"/>
+    </rect></clipPath>
+    <linearGradient id="edgefade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="1"/>
+      <stop offset="0.86" stop-color="#fff" stop-opacity="1"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="softedge"><rect x="0" y="0" width="900" height="300" fill="url(#edgefade)"/></mask>
+  </defs>
+
+  <rect width="900" height="300" fill="#0D1117"/>
+  <g clip-path="url(#plot)"><line x1="108" y1="86" x2="108" y2="262" stroke="#1B2430" stroke-width="1"/><line x1="176" y1="86" x2="176" y2="262" stroke="#1B2430" stroke-width="1"/><line x1="244" y1="86" x2="244" y2="262" stroke="#1B2430" stroke-width="1"/><line x1="312" y1="86" x2="312" y2="262" stroke="#1B2430" stroke-width="1"/><line x1="380" y1="86" x2="380" y2="262" stroke="#1B2430" stroke-width="1"/><line x1="448" y1="86" x2="448" y2="262" stroke="#1B2430" stroke-width="1"/><line x1="516" y1="86" x2="516" y2="262" stroke="#1B2430" stroke-width="1"/><line x1="584" y1="86" x2="584" y2="262" stroke="#1B2430" stroke-width="1"/><line x1="652" y1="86" x2="652" y2="262" stroke="#1B2430" stroke-width="1"/><line x1="720" y1="86" x2="720" y2="262" stroke="#1B2430" stroke-width="1"/><line x1="788" y1="86" x2="788" y2="262" stroke="#1B2430" stroke-width="1"/><line x1="856" y1="86" x2="856" y2="262" stroke="#1B2430" stroke-width="1"/><line x1="40" y1="110" x2="860" y2="110" stroke="#1B2430" stroke-width="1"/><line x1="40" y1="150" x2="860" y2="150" stroke="#1B2430" stroke-width="1"/><line x1="40" y1="190" x2="860" y2="190" stroke="#1B2430" stroke-width="1"/><line x1="40" y1="230" x2="860" y2="230" stroke="#1B2430" stroke-width="1"/></g>
+  <line x1="40" y1="262" x2="860" y2="262" stroke="#273244" stroke-width="1.5"/>
+
+  <!-- uncertainty band: grows open from the baseline -->
+  <g clip-path="url(#plot)" mask="url(#softedge)">
+    <g clip-path="url(#wipe)">
+      <path d="M 40 227 L 108 214 L 176 218 L 244 195 L 312 199 L 380 174 L 448 178 L 516 155 L 584 157 L 652 134 L 720 119 L 788 102 L 860 87 L 860 201 L 788 198 L 720 199 L 652 200 L 584 213 L 516 201 L 448 216 L 380 206 L 312 225 L 244 217 L 176 236 L 108 228 L 40 237 Z" fill="url(#bandfill)"/>
+      <path d="M 40 227 L 108 214 L 176 218 L 244 195 L 312 199 L 380 174 L 448 178 L 516 155 L 584 157 L 652 134 L 720 119 L 788 102 L 860 87" fill="none" stroke="#2DD4BF" stroke-width="1" opacity="0.38"/>
+      <path d="M 40 237 L 108 228 L 176 236 L 244 217 L 312 225 L 380 206 L 448 216 L 516 201 L 584 213 L 652 200 L 720 199 L 788 198 L 860 201" fill="none" stroke="#2DD4BF" stroke-width="1" opacity="0.38"/>
+    </g>
+  </g>
+
+  <!-- the claim: solid while the band is tight -->
+  <path d="M 40 232 L 108 221 L 176 227 L 244 206 L 312 212 L 380 190 L 448 197 L 516 178 L 584 185 L 652 167" fill="none" stroke="#2DD4BF" stroke-width="2.6"
+        stroke-linecap="round" stroke-linejoin="round" pathLength="1000"
+        stroke-dasharray="1000" stroke-dashoffset="1000">
+    <animate attributeName="stroke-dashoffset" values="1000;0" dur="2.1s"
+             begin="0.5s" fill="freeze" calcMode="spline"
+             keyTimes="0;1" keySplines="0.25 0.1 0.25 1"/>
+  </path>
+
+  <!-- the abstention: dashed and dimmed once the band opens up -->
+  <path d="M 652 167 L 720 159 L 788 150 L 860 144" mask="url(#softedge)" fill="none" stroke="#6E7681" stroke-width="2"
+        stroke-linecap="round" stroke-dasharray="2 7" opacity="0">
+    <animate attributeName="opacity" values="0;0.95" dur="0.8s" begin="2.5s" fill="freeze"/>
+  </path>
+
+  <circle cx="40" cy="232" r="3.4" fill="#0D1117" stroke="#2DD4BF" stroke-width="2" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.35s" begin="0.90s" fill="freeze"/><animate attributeName="r" values="7;3.4" dur="0.45s" begin="0.90s" fill="freeze"/></circle><circle cx="108" cy="221" r="3.4" fill="#0D1117" stroke="#2DD4BF" stroke-width="2" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.35s" begin="1.16s" fill="freeze"/><animate attributeName="r" values="7;3.4" dur="0.45s" begin="1.16s" fill="freeze"/></circle><circle cx="176" cy="227" r="3.4" fill="#0D1117" stroke="#2DD4BF" stroke-width="2" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.35s" begin="1.42s" fill="freeze"/><animate attributeName="r" values="7;3.4" dur="0.45s" begin="1.42s" fill="freeze"/></circle><circle cx="244" cy="206" r="3.4" fill="#0D1117" stroke="#2DD4BF" stroke-width="2" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.35s" begin="1.68s" fill="freeze"/><animate attributeName="r" values="7;3.4" dur="0.45s" begin="1.68s" fill="freeze"/></circle><circle cx="312" cy="212" r="3.4" fill="#0D1117" stroke="#2DD4BF" stroke-width="2" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.35s" begin="1.94s" fill="freeze"/><animate attributeName="r" values="7;3.4" dur="0.45s" begin="1.94s" fill="freeze"/></circle><circle cx="380" cy="190" r="3.4" fill="#0D1117" stroke="#2DD4BF" stroke-width="2" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.35s" begin="2.20s" fill="freeze"/><animate attributeName="r" values="7;3.4" dur="0.45s" begin="2.20s" fill="freeze"/></circle><circle cx="448" cy="197" r="3.4" fill="#0D1117" stroke="#2DD4BF" stroke-width="2" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.35s" begin="2.46s" fill="freeze"/><animate attributeName="r" values="7;3.4" dur="0.45s" begin="2.46s" fill="freeze"/></circle><circle cx="516" cy="178" r="3.4" fill="#0D1117" stroke="#2DD4BF" stroke-width="2" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.35s" begin="2.72s" fill="freeze"/><animate attributeName="r" values="7;3.4" dur="0.45s" begin="2.72s" fill="freeze"/></circle><circle cx="584" cy="185" r="3.4" fill="#0D1117" stroke="#2DD4BF" stroke-width="2" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.35s" begin="2.98s" fill="freeze"/><animate attributeName="r" values="7;3.4" dur="0.45s" begin="2.98s" fill="freeze"/></circle><circle cx="652" cy="167" r="3.4" fill="#0D1117" stroke="#2DD4BF" stroke-width="2" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.35s" begin="3.24s" fill="freeze"/><animate attributeName="r" values="7;3.4" dur="0.45s" begin="3.24s" fill="freeze"/></circle>
+
+  <!-- the moment it stops claiming -->
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;1" dur="0.5s" begin="2.7s" fill="freeze"/>
+    <line x1="652" y1="96" x2="652" y2="262" stroke="#FBBF24"
+          stroke-width="1.2" stroke-dasharray="3 5" opacity="0.75"/>
+    <circle cx="652" cy="167" r="5" fill="#FBBF24"/>
+    <circle cx="652" cy="167" r="5" fill="none" stroke="#FBBF24" stroke-width="1.5">
+      <animate attributeName="r" values="5;17" dur="2.4s" begin="3s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.9;0" dur="2.4s" begin="3s" repeatCount="indefinite"/>
+    </circle>
+    <text x="666" y="113" fill="#FBBF24" font-size="11.5" letter-spacing="1.6"
+          font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">ABSTAINS</text>
+    <text x="666" y="129" fill="#8B949E" font-size="10.5"
+          font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">evidence too thin to claim</text>
+  </g>
+
+  <!-- light sweeping along the drawn line -->
+  <g clip-path="url(#plot)">
+    <rect x="-150" y="80" width="150" height="190" fill="url(#sweep)" opacity="0.8">
+      <animate attributeName="x" values="-150;900" dur="4.5s" begin="2.9s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+
+  <!-- wordmark -->
+  <g clip-path="url(#nameclip)">
+    <text x="40" y="64" fill="#E6EDF3" font-size="38" font-weight="700" letter-spacing="-0.6"
+          font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">TREVOR ANJEYO</text>
+  </g>
+  <g clip-path="url(#subclip)">
+    <text x="42" y="84" fill="#2DD4BF" font-size="12.5" letter-spacing="3.4"
+          font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">DATA SCIENTIST &#183; ML ENGINEER</text>
+  </g>
+
+  <text x="860" y="52" text-anchor="end" fill="#8B949E" font-size="12.5"
+        font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" opacity="0">
+    <animate attributeName="opacity" values="0;1" dur="0.9s" begin="1.5s" fill="freeze"/>
+    models that know when they don&#8217;t know</text>
+  <text x="860" y="70" text-anchor="end" fill="#6E7681" font-size="10.5" letter-spacing="1.2"
+        font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" opacity="0">
+    <animate attributeName="opacity" values="0;1" dur="0.9s" begin="1.9s" fill="freeze"/>
+    NAIROBI &#183; MSc DATA SCIENCE</text>
+
+  <text x="40" y="285" fill="#6E7681" font-size="10" letter-spacing="1.1"
+        font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" opacity="0">
+    <animate attributeName="opacity" values="0;1" dur="1s" begin="3.2s" fill="freeze"/>
+    forecast horizon &#8594;</text>
+  <text x="860" y="285" text-anchor="end" fill="#6E7681" font-size="10" letter-spacing="1.1"
+        font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" opacity="0">
+    <animate attributeName="opacity" values="0;1" dur="1s" begin="3.2s" fill="freeze"/>
+    &#8592; 95% interval widens</text>
+</svg>
