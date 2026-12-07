@@ -1,148 +1,137 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/trevorblue/trevorblue/main/assets/banner-dark.svg?v=1">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/trevorblue/trevorblue/main/assets/banner-light.svg?v=1">
+  <img alt="Trevor Anjeyo — Data Scientist and ML Engineer. A forecast line is drawn inside a widening uncertainty band; past the point where the band is too wide to claim anything, the model abstains instead of guessing." src="https://raw.githubusercontent.com/trevorblue/trevorblue/main/assets/banner-dark.svg?v=1">
+</picture>
+
 <div align="center">
-
-# Trevor Anjeyo
-
-### Data Scientist · ML Engineer
-
-**I build models that know when they don't know.**
-
-Calibrated, abstaining systems for African data — where the series are short,
-the ground truth is contested, and a confident wrong answer costs more than no answer.
-
-Nairobi, Kenya &nbsp;·&nbsp; MSc Data Science &nbsp;·&nbsp; Co-founder, [Kovela](https://github.com/KovelaKe)
-
-[LinkedIn](https://linkedin.com/in/trevor-vuhyah-2b4a7130a) &nbsp;·&nbsp; [Email](mailto:kovelatech@gmail.com)
-
+<a href="https://linkedin.com/in/trevor-vuhyah-2b4a7130a"><b>LinkedIn</b></a>
+&nbsp;&nbsp;·&nbsp;&nbsp;
+<a href="mailto:kovelatech@gmail.com"><b>Email</b></a>
+&nbsp;&nbsp;·&nbsp;&nbsp;
+<a href="https://github.com/KovelaKe"><b>Kovela</b></a>
 </div>
 
----
+<br>
 
-## The thread
+Most machine learning optimises for being right more often. I work on the harder
+half — knowing *when you are about to be wrong*, and saying so.
 
 Four projects, one question: **can a model be honest about its own uncertainty?**
+A wildlife-threat alert that abstains when evidence is thin. A language model probed
+for whether it internally registers not knowing, even while it answers fluently. A
+market monitor that issues `HIGH RISK` or `NO CALL` — and deliberately never an
+all-clear. An early-warning service that sends a farmer one instruction, or stays quiet.
 
-A wildlife-threat alert that abstains when the evidence is thin. A language model probed
-for whether it internally registers not knowing, even while it answers fluently. A market
-monitor that issues `HIGH RISK` or `NO CALL` — and deliberately never an all-clear. An
-early-warning service that sends a farmer one instruction, or stays quiet.
+<br>
 
-Most ML work optimises for being right more often. I work on the harder half: knowing
-*when you're about to be wrong*, and saying so.
+<table>
+<tr><td width="50%" valign="top">
 
----
+### [bluff-detector](https://github.com/trevorblue/bluff-detector)
+**Does a language model know it is bluffing?**
 
-## Selected work
+Hidden-state probes that catch a model stating a wrong answer confidently, behind
+a FastAPI gate that withholds the answer when the probe fires.
 
-### 🧠 [bluff-detector](https://github.com/trevorblue/bluff-detector) — does an LLM know it's bluffing?
-Hidden-state probes that catch a language model stating a wrong answer confidently,
-and a FastAPI gate that withholds the answer when the probe fires.
+`PyTorch` `Transformers` `QLoRA` `RAG` `FastAPI` `MLflow` `DVC` `Docker`
 
-`PyTorch` · `Transformers` · `QLoRA` · `RAG` · `FastAPI` · `MLflow` · `DVC` · `Docker`
+**Verbalisation gap of 0.175 AUROC** — the internals detect its own errors far better
+than the words do. A probe trained only on trivia still transfers to Kenyan questions
+(0.773 → 0.731). Five pre-registered hypotheses, bootstrap CIs, McNemar tests, and
+**H4 reported as not supported**.
 
-→ **Verbalisation gap of 0.175 AUROC** — the model's internals detect its own errors far
-better than its words do. A probe trained only on trivia still transfers to Kenyan
-questions (**AUROC 0.773 → 0.731**). Five pre-registered hypotheses, bootstrap CIs and
-McNemar tests — **with H4 reported as *not* supported.**
+</td><td width="50%" valign="top">
 
----
+### [acumen](https://github.com/trevorblue/acumen)
+**Calibrated wildlife-threat alerting, Tsavo**
 
-### 📉 [bedrock](https://github.com/trevorblue/bedrock) — what really holds up the NSE rally?
-Market fragility monitor for the Nairobi Securities Exchange: depth, foreign-flow early
-warning, per-stock crash risk and stress testing, behind a Streamlit dashboard.
-Also shipped as a full research platform in
-**[rock-atlas-bedrock](https://github.com/trevorblue/rock-atlas-bedrock)** — eight analyst
-workspaces in TypeScript/React running on this engine.
+MSc thesis. Fuses acoustic gunshot detection with spatial risk covariates into one
+calibrated decision for ranger deployment.
 
-`Python` · `XGBoost` · `pandas` · `Streamlit` · `TypeScript` · `pytest`
+`Python` `Google Earth Engine` `scikit-learn` `calibration`
 
-→ **67% of listed shares would take over 20 trading days** to exit a KES 10m position,
-and five stocks carry 74% of value traded. Out of sample, the decile ranked riskiest each
-month **crashed twice as often** as average. Signals are `HIGH RISK` or `NO CALL` — never
-a false all-clear.
+Makes only the claim it can prove: **when it says 80% threat, it is right about 80%
+of the time.** Where evidence is thin it abstains rather than guessing, and simulated
+labels are flagged as simulated throughout.
 
----
+</td></tr>
+<tr><td width="50%" valign="top">
 
-### 🦏 [ACUMEN](https://github.com/trevorblue/acumen) — calibrated wildlife-threat alerting for Tsavo
-MSc thesis. Fuses acoustic gunshot detection with spatial risk covariates into a single
-calibrated decision for ranger deployment in the Tsavo ecosystem.
+### [bedrock](https://github.com/trevorblue/bedrock)
+**What really holds up the NSE rally?**
 
-`Python` · `Google Earth Engine` · `scikit-learn` · `probability calibration`
+Market fragility monitor for the Nairobi Securities Exchange — depth, foreign-flow
+early warning, per-stock crash risk, stress testing. Shipped as a research platform in
+[rock-atlas-bedrock](https://github.com/trevorblue/rock-atlas-bedrock).
 
-→ Makes the narrow claim it can actually prove: **when it says 80% threat, it is right
-about 80% of the time.** Where evidence is thin it abstains rather than guessing, and
-simulated labels are flagged as simulated throughout.
+`Python` `XGBoost` `Streamlit` `TypeScript` `pytest`
 
----
+**67% of listed shares would take over 20 trading days** to exit a KES 10m position;
+five stocks carry 74% of value traded. Out of sample, the riskiest decile **crashed
+twice as often** as average.
 
-### 🌾 [MvuaSmart](https://github.com/trevorblue/mvuasmart) — ward-level early warning on a feature phone
+</td><td width="50%" valign="top">
+
+### [mvuasmart](https://github.com/trevorblue/mvuasmart)
+**Ward-level early warning on a feature phone**
+
 Free satellite and forecast data turned into **one SMS instruction** in Kiswahili or
-English, for Kenyan farmers and herders without smartphones.
+English, for farmers and herders without smartphones.
 
-`Python` · `remote sensing` · `SMS delivery` · `calibration`
+`Python` `remote sensing` `USSD` `calibration`
 
-→ **196 wards, 10 alert types, 751 calibrated decisions a day.** The hard part isn't the
-forecast — it's deciding which wards get told anything at all.
+**196 wards, 10 alert types, 751 calibrated decisions a day.** The hard part is not the
+forecast — it is deciding which wards get told anything at all.
 
----
+</td></tr>
+</table>
 
-## Also here
+<br>
 
-[**Credit-Scoring-Model**](https://github.com/trevorblue/Credit-Scoring-Model) — hybrid ML/DL scorecard for SACCOs: Multi-Input LSTM, ONNX inference, SHAP explainability, MLflow tracking.
-[**Credit-Card-Fraud-Detection**](https://github.com/trevorblue/Credit-Card-Fraud-Detection) — imbalanced-data pipeline with anti-leakage time splits and threshold optimisation; LR / RF / XGBoost / autoencoders compared.
-[**SAFIRI-APP**](https://github.com/trevorblue/SAFIRI-APP) — group trip planner PWA for East Africa, built around KES and M-Pesa.
-[**kovela-analytics**](https://github.com/KovelaKe/kovela-analytics) — pharmacy dashboard and *Ask Kovela*, a private offline AI analyst.
-[**personal-research-intelligence**](https://github.com/trevorblue/personal-research-intelligence) — a research second brain built in phases: n8n → RAG → agent → production → fine-tuning.
-**Campaign Finance Watch Tool** — LLM agent tool for Transparency International Kenya; **third place, Innovate254 hackathon**.
-
----
-
-## Teaching
-
-I run the **Applied Data Science & AI programme at eMobilis Technology Training Institute**,
-taking cohorts from first principles — writing a gradient descent loop by hand before
-touching a library — through to shipped, reviewable projects.
-
-Teaching is where I test whether I actually understand something. If I can't get a student
-to explain it back, I didn't know it well enough.
+**Also here** —
+[Credit-Scoring-Model](https://github.com/trevorblue/Credit-Scoring-Model) (SACCO scorecard: Multi-Input LSTM, ONNX, SHAP, MLflow) ·
+[Credit-Card-Fraud-Detection](https://github.com/trevorblue/Credit-Card-Fraud-Detection) (imbalanced data, anti-leakage time splits, threshold optimisation) ·
+[kovela-analytics](https://github.com/KovelaKe/kovela-analytics) (pharmacy dashboard and an offline AI analyst) ·
+[personal-research-intelligence](https://github.com/trevorblue/personal-research-intelligence) (a research second brain, built in phases) ·
+Campaign Finance Watch Tool for Transparency International Kenya — **third place, Innovate254 hackathon**
 
 ---
 
-## Kovela
+### How I work
 
-An early-stage, bootstrapped studio in Nairobi, co-founded with
-**Newel Baraka Sikuku** (DevOps and engineering).
+**Baseline first.** A model that cannot beat "predict the average" is not a model yet.
+**No leakage.** Scalers, medians and splits are fitted on training data only — time-ordered where time matters.
+**Negative results reported.** H4 did not hold in bluff-detector, and the README says so.
+**Limits stated with results.** Every number ships with the conditions under which it fails.
+**Reproducible.** Seeded, tested, CI-checked, runnable by someone who is not me.
 
-Kovela began in web and software development and is moving into **AI and AI integration** —
-done-for-you agents, production models and data products for Nairobi SMEs. Our AI work so
-far includes the **Campaign Finance Watch Tool** for Transparency International Kenya,
-which placed third at the Innovate254 hackathon.
+### Teaching
 
----
+I run the **Applied Data Science & AI programme at eMobilis**, taking cohorts from first
+principles — writing a gradient descent loop by hand before touching a library — through
+to shipped, reviewable projects. Teaching is where I find out whether I actually understand
+something. If I cannot get a student to explain it back, I did not know it well enough.
 
-## How I work
+### Kovela
 
-- **Baseline first.** A model that can't beat "predict the average" isn't a model yet.
-- **No leakage.** Scalers, medians and splits are fitted on training data only — time-ordered where time matters.
-- **Negative results reported.** H4 didn't hold in bluff-detector, and the README says so.
-- **Limits stated with results.** Every number ships with the conditions under which it fails.
-- **Reproducible.** Seeded, tested, CI-checked, runnable by someone who isn't me.
+An early-stage, bootstrapped studio in Nairobi, co-founded with **Newel Baraka Sikuku**
+(DevOps and engineering). Began in web and software development, now moving into **AI and
+AI integration** — agents, production models and data products for Nairobi SMEs.
 
----
+### Toolkit
 
-## Toolkit
-
-**Core** &nbsp;&nbsp; Python · NumPy · pandas · scikit-learn · Jupyter
-**Deep learning** &nbsp;&nbsp; PyTorch · Transformers · QLoRA · ONNX
-**ML systems** &nbsp;&nbsp; MLflow · DVC · FastAPI · Docker · GitHub Actions
-**Analysis** &nbsp;&nbsp; XGBoost · SHAP · statsmodels · bootstrap & permutation testing
-**Apps & data** &nbsp;&nbsp; Streamlit · TypeScript / React · SQL · Google Earth Engine
+**Core** &nbsp; Python · NumPy · pandas · scikit-learn
+**Deep learning** &nbsp; PyTorch · Transformers · QLoRA · ONNX
+**ML systems** &nbsp; MLflow · DVC · FastAPI · Docker · GitHub Actions
+**Analysis** &nbsp; XGBoost · SHAP · statsmodels · bootstrap and permutation testing
+**Apps and data** &nbsp; Streamlit · TypeScript / React · SQL · Google Earth Engine
 
 ---
 
 <div align="center">
-
-**Open to** senior data science roles · consulting engagements · research collaboration
-
-[LinkedIn](https://linkedin.com/in/trevor-vuhyah-2b4a7130a) &nbsp;·&nbsp; [Email](mailto:kovelatech@gmail.com) &nbsp;·&nbsp; [Kovela](https://github.com/KovelaKe)
-
+<sub><b>Open to</b> &nbsp; senior data science roles &nbsp;·&nbsp; consulting engagements &nbsp;·&nbsp; research collaboration</sub>
+<br><br>
+<sub>The banner above is hand-written SMIL — no CSS, no JavaScript, no generator.
+Source: <a href="https://github.com/trevorblue/trevorblue/blob/main/build_svg.py">build_svg.py</a></sub>
 </div>
